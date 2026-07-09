@@ -1,0 +1,48 @@
+<div class="page-header">
+  <h1><%= @vote.title %></h1>
+  <% if current_user.can_edit? %>
+    <div class="item__actions">
+      <%= link_to "Modifier", edit_vote_path(@vote), class: "btn btn--secondary" %>
+      <% if @vote.ouvert? %>
+        <%= button_to "Clôturer", close_vote_path(@vote), method: :patch, class: "btn btn--ghost", data: { turbo_confirm: "Clôturer ce vote ?" } %>
+      <% end %>
+      <% if current_user.can_delete? %>
+        <%= button_to "Supprimer", vote_path(@vote), method: :delete, data: { turbo_confirm: "Supprimer ce vote ?" }, class: "btn btn--danger" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="card" style="margin-bottom:1rem;">
+  <div class="item__meta" style="margin-bottom:0.6rem;">
+    <span class="badge badge--<%= @vote.status %>"><%= @vote.status.humanize %></span>
+    <span><%= pluralize(@vote.total_votes, "vote") %></span>
+    <% if @vote.deadline_at %><span>jusqu'au <%= @vote.deadline_at.strftime("%d/%m/%Y") %></span><% end %>
+  </div>
+  <p><%= simple_format(@vote.description) if @vote.description.present? %></p>
+</div>
+
+<div class="card">
+  <h2>Résultats</h2>
+  <% total = [@vote.total_votes, 1].max %>
+  <% @vote.results.each do |r| %>
+    <div style="margin-bottom:0.9rem;">
+      <div style="display:flex; justify-content:space-between; font-weight:600;">
+        <span><%= r[:option].label %></span>
+        <span><%= r[:count] %> (<%= (r[:count].to_f / total * 100).round %>%)</span>
+      </div>
+      <div class="bar"><div class="bar__fill" style="width: <%= (r[:count].to_f / total * 100).round %>%;"></div></div>
+    </div>
+  <% end %>
+
+  <% if @vote.ouvert? && !@already_voted %>
+    <h3 style="margin-top:1.4rem;">Ton vote</h3>
+    <% @vote.vote_options.each do |option| %>
+      <%= button_to option.label, cast_vote_path(@vote, vote_option_id: option.id), method: :post, class: "btn btn--secondary btn--full", style: "margin-bottom:0.5rem;" %>
+    <% end %>
+  <% elsif @already_voted %>
+    <p class="form-hint">Tu as déjà voté. Merci !</p>
+  <% else %>
+    <p class="form-hint">Ce vote est clôturé.</p>
+  <% end %>
+</div>

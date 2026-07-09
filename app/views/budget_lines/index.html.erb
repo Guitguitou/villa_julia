@@ -1,0 +1,64 @@
+<div class="page-header">
+  <div>
+    <h1>Budget <%= @exercice %></h1>
+    <p>Suivi prévisionnel / réel des dépenses et recettes.</p>
+  </div>
+  <% if current_user.can_edit? %>
+    <%= link_to "+ Nouvelle ligne", new_budget_line_path(exercice: @exercice), class: "btn btn--primary" %>
+  <% end %>
+</div>
+
+<div class="tabs">
+  <% @exercices.each do |ex| %>
+    <%= link_to ex, budget_lines_path(exercice: ex), class: ex == @exercice ? "active" : "" %>
+  <% end %>
+</div>
+
+<div class="grid grid--2" style="margin-bottom:1.2rem;">
+  <div class="stat stat--terracotta">
+    <div class="stat__label">Dépenses prévues / réelles</div>
+    <div class="stat__value"><%= number_to_currency(@total_reel_depenses) %> / <%= number_to_currency(@total_prevu_depenses) %></div>
+  </div>
+  <div class="stat stat--olive">
+    <div class="stat__label">Recettes prévues / réelles</div>
+    <div class="stat__value"><%= number_to_currency(@total_reel_recettes) %> / <%= number_to_currency(@total_prevu_recettes) %></div>
+  </div>
+</div>
+
+<div class="card">
+  <table class="budget-table">
+    <thead>
+      <tr>
+        <th>Libellé</th>
+        <th>Catégorie</th>
+        <th>Type</th>
+        <th class="num">Prévu</th>
+        <th class="num">Réel</th>
+        <th class="num">Écart</th>
+        <% if current_user.can_edit? %><th></th><% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @budget_lines.each do |line| %>
+        <tr>
+          <td><%= line.label %></td>
+          <td><%= line.category&.name %></td>
+          <td><span class="badge badge--<%= line.line_type == "depense" ? "haute" : "termine" %>"><%= line.line_type.humanize %></span></td>
+          <td class="num"><%= number_to_currency(line.montant_prevu) %></td>
+          <td class="num"><%= number_to_currency(line.montant_reel) %></td>
+          <td class="num" style="color: <%= line.depassement? ? 'var(--danger)' : 'var(--olive-dark)' %>;">
+            <%= number_to_currency(line.ecart) %>
+          </td>
+          <% if current_user.can_edit? %>
+            <td>
+              <%= link_to "✏️", edit_budget_line_path(line), class: "btn btn--ghost btn--sm" %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+      <% if @budget_lines.empty? %>
+        <tr><td colspan="7"><div class="empty">Aucune ligne budgétaire pour <%= @exercice %>.</div></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

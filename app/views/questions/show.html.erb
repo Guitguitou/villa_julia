@@ -1,0 +1,43 @@
+<div class="page-header">
+  <h1><%= @question.title %></h1>
+  <% if current_user.can_edit? && !@question.fermee? %>
+    <%= button_to "Clôturer", close_question_path(@question), method: :patch, class: "btn btn--ghost" %>
+  <% end %>
+</div>
+
+<div class="card" style="margin-bottom:1rem;">
+  <div class="item__meta" style="margin-bottom:0.6rem;">
+    <span class="badge badge--<%= @question.status %>"><%= @question.status.humanize %></span>
+    <span>posée par <%= @question.asked_by.name %> le <%= @question.created_at.strftime("%d/%m/%Y") %></span>
+  </div>
+  <p><%= simple_format(@question.body) %></p>
+</div>
+
+<h2>Réponses</h2>
+<div class="list" style="margin-bottom:1rem;">
+  <% @question.answers.order(:created_at).each do |a| %>
+    <div class="item">
+      <div class="item__main">
+        <div class="item__meta" style="margin-bottom:0.3rem;">
+          <strong><%= a.answered_by.name %></strong> · <%= a.created_at.strftime("%d/%m/%Y") %>
+        </div>
+        <p style="margin:0;"><%= simple_format(a.body) %></p>
+      </div>
+    </div>
+  <% end %>
+  <% if @question.answers.empty? %>
+    <div class="empty">Pas encore de réponse.</div>
+  <% end %>
+</div>
+
+<% if current_user.can_edit? && !@question.fermee? %>
+  <div class="card">
+    <h3>Répondre</h3>
+    <%= form_with model: @answer, url: question_answers_path(@question), local: true do |f| %>
+      <div class="form-group">
+        <%= f.text_area :body, rows: 4, placeholder: "Ta réponse..." %>
+      </div>
+      <%= f.submit "Envoyer la réponse", class: "btn btn--primary" %>
+    <% end %>
+  </div>
+<% end %>

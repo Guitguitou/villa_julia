@@ -1,0 +1,51 @@
+<%= form_with model: user, local: true do |f| %>
+  <%= render "shared/errors", object: user %>
+
+  <div class="grid grid--2">
+    <div class="form-group">
+      <%= f.label :name, "Nom complet" %>
+      <%= f.text_field :name %>
+    </div>
+    <div class="form-group">
+      <%= f.label :email %>
+      <%= f.email_field :email %>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="form-group">
+      <%= f.label :role, "Rôle" %>
+      <% if user.admin? %>
+        <input type="text" value="Administrateur" disabled>
+        <p class="form-hint">Le rôle administrateur ne se modifie pas depuis l'interface.</p>
+      <% else %>
+        <%= f.select :role, [["Conseil syndical", "conseil_syndical"], ["Copropriétaire", "coproprietaire"]] %>
+      <% end %>
+    </div>
+    <div class="form-group">
+      <%= f.label :lot_number, "N° de lot" %>
+      <%= f.text_field :lot_number %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :phone, "Téléphone" %>
+    <%= f.text_field :phone %>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="form-group">
+      <%= f.label :password, user.persisted? ? "Nouveau mot de passe (optionnel)" : "Mot de passe" %>
+      <%= f.password_field :password %>
+    </div>
+    <div class="form-group">
+      <%= f.label :password_confirmation, "Confirmation" %>
+      <%= f.password_field :password_confirmation %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "Enregistrer", class: "btn btn--primary" %>
+    <%= link_to "Annuler", users_path, class: "btn btn--ghost" %>
+  </div>
+<% end %>

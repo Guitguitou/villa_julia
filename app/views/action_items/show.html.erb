@@ -1,0 +1,59 @@
+<div class="page-header">
+  <h1><%= @action_item.title %></h1>
+  <% if current_user.can_edit? %>
+    <div class="item__actions">
+      <%= link_to "Modifier", edit_action_item_path(@action_item), class: "btn btn--secondary" %>
+      <% if current_user.can_delete? %>
+        <%= button_to "Supprimer", action_item_path(@action_item), method: :delete, data: { turbo_confirm: "Supprimer cette action ?" }, class: "btn btn--danger" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="card">
+  <div class="item__meta" style="margin-bottom:0.8rem;">
+    <span class="badge badge--<%= @action_item.status %>"><%= @action_item.status.humanize %></span>
+    <span class="badge badge--<%= @action_item.priority %>">priorité <%= @action_item.priority %></span>
+    <% if @action_item.category %><span>🏷️ <%= @action_item.category.name %></span><% end %>
+    <% if @action_item.assigned_to %><span>👤 <%= @action_item.assigned_to.name %></span><% end %>
+    <% if @action_item.due_date %><span>📅 <%= @action_item.due_date.strftime("%d/%m/%Y") %></span><% end %>
+  </div>
+  <p><%= simple_format(@action_item.description) if @action_item.description.present? %></p>
+
+  <% if current_user.can_edit? %>
+    <%= button_to (@action_item.termine? ? "↺ Rouvrir" : "✓ Faire avancer"), toggle_status_action_item_path(@action_item), method: :patch, class: "btn btn--primary" %>
+  <% end %>
+</div>
+
+<% documents = Document.includes(file_attachment: :blob).where(action_item_id: @action_item.id).order(created_at: :desc) %>
+<div class="card">
+  <div class="page-header" style="margin-bottom:0.8rem;">
+    <h2 style="margin:0;">📎 Documents</h2>
+    <% if current_user.can_edit? %>
+      <%= link_to "+ Ajouter un document", new_document_path(action_item_id: @action_item.id, category_id: @action_item.category_id), class: "btn btn--secondary btn--sm" %>
+    <% end %>
+  </div>
+
+  <% if documents.any? %>
+    <div class="list">
+      <% documents.each do |doc| %>
+        <div class="item">
+          <div class="item__main">
+            <div class="item__title"><%= link_to doc.title, document_path(doc) %></div>
+            <div class="item__meta">
+              <span>par <%= doc.uploaded_by.name %></span>
+              <span><%= doc.created_at.strftime("%d/%m/%Y") %></span>
+            </div>
+          </div>
+          <% if doc.file.attached? %>
+            <div class="item__actions">
+              <%= link_to "📎 Fichier", url_for(doc.file), class: "btn btn--ghost btn--sm", target: "_blank" %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="form-hint">Aucun document rattaché à cette action (ex : les devis reçus).</p>
+  <% end %>
+</div>

@@ -1,0 +1,31 @@
+<div class="page-header"><h1>Nouveau vote</h1></div>
+<div class="card">
+  <%= form_with model: @vote, local: true do |f| %>
+    <%= render "shared/errors", object: @vote %>
+
+    <div class="form-group">
+      <%= f.label :title, "Titre du vote" %>
+      <%= f.text_field :title, placeholder: "Ex: Choix du prestataire jardinage" %>
+    </div>
+    <div class="form-group">
+      <%= f.label :description %>
+      <%= f.text_area :description %>
+    </div>
+    <div class="form-group">
+      <%= f.label :deadline_at, "Date limite (optionnel)" %>
+      <%= f.datetime_field :deadline_at %>
+    </div>
+
+    <h3>Options</h3>
+    <%= f.fields_for :vote_options do |o| %>
+      <div class="form-group">
+        <%= o.text_field :label, placeholder: "Ex: Entreprise Dupont" %>
+      </div>
+    <% end %>
+
+    <div class="form-actions">
+      <%= f.submit "Créer le vote", class: "btn btn--primary" %>
+      <%= link_to "Annuler", votes_path, class: "btn btn--ghost" %>
+    </div>
+  <% end %>
+</div>

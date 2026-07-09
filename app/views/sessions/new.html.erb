@@ -1,0 +1,23 @@
+<div class="auth">
+  <div class="card auth-card">
+    <span class="brand__sun" style="background: radial-gradient(circle at 35% 30%, #fff8e0, var(--sun) 70%); display:inline-block;"></span>
+    <h1>Villa Julia</h1>
+    <p style="color: var(--ink-soft);">Espace du conseil syndical &amp; des copropriétaires</p>
+
+    <%= form_with url: connexion_path, method: :post, local: true do %>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" required autofocus placeholder="prenom.nom@email.com">
+      </div>
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" name="password" id="password" required>
+      </div>
+      <button type="submit" class="btn btn--primary btn--full">Se connecter</button>
+    <% end %>
+
+    <p class="form-hint" style="margin-top:1rem;">
+      Pas encore de compte ? Demande au conseil syndical de t'ajouter dans « Membres ».
+    </p>
+  </div>
+</div>

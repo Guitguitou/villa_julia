@@ -1,0 +1,18 @@
+default: &default
+  adapter: sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+development:
+  <<: *default
+  database: storage/development.sqlite3
+
+test:
+  <<: *default
+  database: storage/test.sqlite3
+
+# En production : SQLite sur le volume persistant Kamal (monté sur /rails/storage).
+# Le fichier survit aux redéploiements tant que le volume est conservé.
+production:
+  <<: *default
+  database: <%= ENV.fetch("DATABASE_PATH", "storage/production.sqlite3") %>

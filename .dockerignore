@@ -1,0 +1,22 @@
+# Fichiers exclus de l'image Docker
+.git/
+.gitignore
+
+# Bases SQLite et fichiers locaux (jamais dans l'image)
+/storage/*
+!/storage/.keep
+/tmp/*
+!/tmp/.keep
+!/tmp/pids/.keep
+/log/*
+!/log/.keep
+
+# Secrets & environnement
+/config/master.key
+.kamal/secrets
+.env*
+
+# Divers dev
+/tmp/storage/*
+/.bundle
+node_modules/

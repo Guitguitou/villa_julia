@@ -1,0 +1,43 @@
+<div class="page-header">
+  <div>
+    <h1>Membres</h1>
+    <p>Conseil syndical et copropriétaires ayant accès à l'espace.</p>
+  </div>
+  <% if current_user.can_edit? %>
+    <%= link_to "+ Ajouter un membre", new_user_path, class: "btn btn--primary" %>
+  <% end %>
+</div>
+
+<div class="card" style="margin-bottom:1rem;">
+  <h2>Conseil syndical</h2>
+  <div class="list">
+    <% @conseil_syndical.each do |u| %>
+      <div class="item">
+        <div class="item__main">
+          <div class="item__title"><%= u.name %><% if u.admin? %> <span class="badge badge--haute">admin</span><% end %></div>
+          <div class="item__meta"><span><%= u.email %></span><% if u.lot_number %><span>Lot <%= u.lot_number %></span><% end %></div>
+        </div>
+        <% if current_user.can_edit? %>
+          <div class="item__actions"><%= link_to "Modifier", edit_user_path(u), class: "btn btn--secondary btn--sm" %></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Copropriétaires</h2>
+  <div class="list">
+    <% @coproprietaires.each do |u| %>
+      <div class="item">
+        <div class="item__main">
+          <div class="item__title"><%= u.name %></div>
+          <div class="item__meta"><span><%= u.email %></span><% if u.lot_number %><span>Lot <%= u.lot_number %></span><% end %></div>
+        </div>
+        <% if current_user.can_edit? %>
+          <div class="item__actions"><%= link_to "Modifier", edit_user_path(u), class: "btn btn--secondary btn--sm" %></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

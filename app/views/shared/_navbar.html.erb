@@ -1,0 +1,29 @@
+<header class="topbar">
+  <div class="topbar__inner">
+    <%= link_to root_path, class: "brand" do %>
+      <span class="brand__sun"></span>
+      Villa Julia
+    <% end %>
+
+    <button class="nav-toggle" type="button" data-controller="nav" data-action="nav#toggle" aria-label="Menu">☰</button>
+
+    <nav class="nav" data-nav-target="menu">
+      <%= link_to "Accueil", root_path, class: current_page?(root_path) ? "active" : "" %>
+      <%= link_to "Actions", action_items_path, class: current_page?(action_items_path) ? "active" : "" %>
+      <%= link_to "Documents", documents_path, class: current_page?(documents_path) ? "active" : "" %>
+      <%= link_to "Échéances", deadlines_path, class: current_page?(deadlines_path) ? "active" : "" %>
+      <%= link_to "Questions", questions_path, class: current_page?(questions_path) ? "active" : "" %>
+      <%= link_to "Budget", budget_lines_path, class: current_page?(budget_lines_path) ? "active" : "" %>
+      <%= link_to "Votes", votes_path, class: current_page?(votes_path) ? "active" : "" %>
+      <%= link_to "Membres", users_path, class: current_page?(users_path) ? "active" : "" %>
+      <% if current_user.can_edit? %>
+        <%= link_to "Catégories", categories_path, class: current_page?(categories_path) ? "active" : "" %>
+      <% end %>
+
+      <div class="nav-user">
+        <span class="avatar"><%= current_user.initials %></span>
+        <%= button_to "Déconnexion", deconnexion_path, method: :delete, class: "logout-btn" %>
+      </div>
+    </nav>
+  </div>
+</header>

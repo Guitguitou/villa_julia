@@ -1,0 +1,40 @@
+<%= form_with model: budget_line, local: true do |f| %>
+  <%= render "shared/errors", object: budget_line %>
+
+  <div class="form-group">
+    <%= f.label :label, "Libellé" %>
+    <%= f.text_field :label, placeholder: "Ex: Entretien espaces verts" %>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="form-group">
+      <%= f.label :exercice, "Exercice (année)" %>
+      <%= f.number_field :exercice %>
+    </div>
+    <div class="form-group">
+      <%= f.label :line_type, "Type" %>
+      <%= f.select :line_type, BudgetLine.line_types.keys.map { |t| [t.humanize, t] } %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :category_id, "Catégorie" %>
+    <%= f.collection_select :category_id, Category.order(:name), :id, :name, include_blank: "Aucune" %>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="form-group">
+      <%= f.label :montant_prevu, "Montant prévu (€)" %>
+      <%= f.number_field :montant_prevu, step: "0.01" %>
+    </div>
+    <div class="form-group">
+      <%= f.label :montant_reel, "Montant réel (€)" %>
+      <%= f.number_field :montant_reel, step: "0.01" %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "Enregistrer", class: "btn btn--primary" %>
+    <%= link_to "Annuler", budget_lines_path, class: "btn btn--ghost" %>
+  </div>
+<% end %>

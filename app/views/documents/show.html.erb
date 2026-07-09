@@ -1,0 +1,26 @@
+<div class="page-header">
+  <h1><%= @document.title %></h1>
+  <% if current_user.can_edit? %>
+    <div class="item__actions">
+      <%= link_to "Modifier", edit_document_path(@document), class: "btn btn--secondary" %>
+      <% if current_user.can_delete? %>
+        <%= button_to "Supprimer", document_path(@document), method: :delete, data: { turbo_confirm: "Supprimer ce document ?" }, class: "btn btn--danger" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="card">
+  <div class="item__meta" style="margin-bottom:0.8rem;">
+    <% if @document.category %><span class="badge" style="background:<%= @document.category.color %>22; color: <%= @document.category.color %>;"><%= @document.category.name %></span><% end %>
+    <span>ajouté par <%= @document.uploaded_by.name %> le <%= @document.created_at.strftime("%d/%m/%Y") %></span>
+    <% if @document.action_item %><span>📌 <%= link_to "Action : #{@document.action_item.title}", action_item_path(@document.action_item) %></span><% end %>
+  </div>
+  <p><%= simple_format(@document.description) if @document.description.present? %></p>
+
+  <% if @document.file.attached? %>
+    <%= link_to "📎 Télécharger le fichier (#{@document.file.filename})", url_for(@document.file), class: "btn btn--primary", target: "_blank" %>
+  <% else %>
+    <p class="form-hint">Aucun fichier joint.</p>
+  <% end %>
+</div>

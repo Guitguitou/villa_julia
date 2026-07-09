@@ -1,0 +1,36 @@
+<%= form_with model: document, local: true do |f| %>
+  <%= render "shared/errors", object: document %>
+
+  <% if document.action_item_id? %>
+    <%= f.hidden_field :action_item_id %>
+    <p class="form-hint">📌 Rattaché à l'action : <strong><%= document.action_item.title %></strong></p>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :title, "Titre" %>
+    <%= f.text_field :title, placeholder: "Ex: Devis chaudière — Entreprise Dupont" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :description %>
+    <%= f.text_area :description %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :category_id, "Catégorie" %>
+    <%= f.collection_select :category_id, Category.order(:name), :id, :name, include_blank: "Aucune" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :file, "Fichier (PDF, image...)" %>
+    <%= f.file_field :file %>
+    <% if document.persisted? && document.file.attached? %>
+      <p class="form-hint">Fichier actuel : <%= document.file.filename %> — le remplacer si tu choisis un nouveau fichier.</p>
+    <% end %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "Enregistrer", class: "btn btn--primary" %>
+    <%= link_to "Annuler", documents_path, class: "btn btn--ghost" %>
+  </div>
+<% end %>

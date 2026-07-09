@@ -1,0 +1,6 @@
+<% if notice || alert %>
+  <div class="flash">
+    <% if notice %><div class="flash__msg flash__msg--notice"><%= notice %></div><% end %>
+    <% if alert %><div class="flash__msg flash__msg--alert"><%= alert %></div><% end %>
+  </div>
+<% end %>

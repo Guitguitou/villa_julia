@@ -1,0 +1,10 @@
+<% if object.errors.any? %>
+  <div class="field-errors">
+    <strong><%= pluralize(object.errors.count, "erreur") %> :</strong>
+    <ul style="margin: 0.3rem 0 0 1.1rem; padding: 0;">
+      <% object.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

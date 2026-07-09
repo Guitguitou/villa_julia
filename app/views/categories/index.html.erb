@@ -1,0 +1,33 @@
+<div class="page-header">
+  <div>
+    <h1>Catégories</h1>
+    <p>Classent les actions, documents, échéances et lignes de budget.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;">+ Nouvelle catégorie</h2>
+  <%= render "form", category: @category %>
+</div>
+
+<% if @categories.any? %>
+  <div class="list">
+    <% @categories.each do |cat| %>
+      <div class="item">
+        <div class="item__main">
+          <div class="item__title">
+            <span class="badge" style="background:<%= cat.color %>22; color: <%= cat.color %>;"><%= cat.name %></span>
+          </div>
+        </div>
+        <div class="item__actions">
+          <%= link_to "Modifier", edit_category_path(cat), class: "btn btn--secondary btn--sm" %>
+          <% if current_user.can_delete? %>
+            <%= button_to "Supprimer", category_path(cat), method: :delete, data: { turbo_confirm: "Supprimer « #{cat.name} » ? Les éléments qui l'utilisent seront simplement déclassés." }, class: "btn btn--danger btn--sm" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty">Aucune catégorie pour l'instant.</div>
+<% end %>

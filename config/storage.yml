@@ -1,0 +1,17 @@
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
+
+local:
+  service: Disk
+  root: <%= Rails.root.join("storage") %>
+
+# Scaleway Object Storage (S3-compatible, 75 Go gratuits) — activer avec
+# ACTIVE_STORAGE_SERVICE=scaleway. Région ex: fr-par, endpoint s3.fr-par.scw.cloud
+scaleway:
+  service: S3
+  endpoint: <%= ENV["SCW_S3_ENDPOINT"] %>
+  access_key_id: <%= ENV["SCW_ACCESS_KEY"] %>
+  secret_access_key: <%= ENV["SCW_SECRET_KEY"] %>
+  region: <%= ENV.fetch("SCW_REGION", "fr-par") %>
+  bucket: <%= ENV.fetch("SCW_BUCKET", "villa-julia-documents") %>

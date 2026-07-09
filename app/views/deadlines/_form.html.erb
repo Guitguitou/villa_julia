@@ -1,0 +1,46 @@
+<%= form_with model: deadline, local: true do |f| %>
+  <%= render "shared/errors", object: deadline %>
+
+  <div class="form-group">
+    <%= f.label :title, "Titre" %>
+    <%= f.text_field :title, placeholder: "Ex: Renouvellement contrat assurance" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :description %>
+    <%= f.text_area :description %>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="form-group">
+      <%= f.label :date %>
+      <%= f.date_field :date %>
+    </div>
+    <div class="form-group">
+      <%= f.label :deadline_type, "Type" %>
+      <%= f.select :deadline_type, Deadline.deadline_types.keys.map { |t| [t.humanize, t] } %>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="form-group">
+      <%= f.label :category_id, "Catégorie" %>
+      <%= f.collection_select :category_id, Category.order(:name), :id, :name, include_blank: "Aucune" %>
+    </div>
+    <div class="form-group">
+      <%= f.label :document_id, "Document lié" %>
+      <%= f.collection_select :document_id, Document.order(:title), :id, :title, include_blank: "Aucun" %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label style="display:flex; align-items:center; gap:0.5rem;">
+      <%= f.check_box :recurring, style: "width:auto;" %> Échéance récurrente (chaque année)
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "Enregistrer", class: "btn btn--primary" %>
+    <%= link_to "Annuler", deadlines_path, class: "btn btn--ghost" %>
+  </div>
+<% end %>

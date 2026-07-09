@@ -1,0 +1,17 @@
+fr:
+  hello: "Bonjour"
+  date:
+    formats:
+      long: "%d/%m/%Y"
+  number:
+    currency:
+      format:
+        unit: "€"
+        format: "%n %u"
+        separator: ","
+        delimiter: " "
+        precision: 2
+    format:
+      separator: ","
+      delimiter: " "
+      precision: 2

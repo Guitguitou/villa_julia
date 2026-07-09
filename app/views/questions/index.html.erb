@@ -1,0 +1,34 @@
+<div class="page-header">
+  <div>
+    <h1>Questions</h1>
+    <p>Pose une question au conseil syndical, suis les réponses.</p>
+  </div>
+  <%= link_to "+ Poser une question", new_question_path, class: "btn btn--primary" %>
+</div>
+
+<div class="tabs">
+  <%= link_to "Toutes", questions_path, class: @status_filter.blank? ? "active" : "" %>
+  <%= link_to "Ouvertes", questions_path(status: "ouverte"), class: @status_filter == "ouverte" ? "active" : "" %>
+  <%= link_to "Répondues", questions_path(status: "repondue"), class: @status_filter == "repondue" ? "active" : "" %>
+  <%= link_to "Fermées", questions_path(status: "fermee"), class: @status_filter == "fermee" ? "active" : "" %>
+</div>
+
+<% if @questions.any? %>
+  <div class="list">
+    <% @questions.each do |q| %>
+      <div class="item">
+        <div class="item__main">
+          <div class="item__title"><%= link_to q.title, question_path(q) %></div>
+          <div class="item__meta">
+            <span class="badge badge--<%= q.status %>"><%= q.status.humanize %></span>
+            <span>par <%= q.asked_by.name %></span>
+            <span><%= pluralize(q.answers.count, "réponse") %></span>
+            <span><%= q.created_at.strftime("%d/%m/%Y") %></span>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty">Aucune question pour l'instant.</div>
+<% end %>

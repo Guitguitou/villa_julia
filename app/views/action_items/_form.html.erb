@@ -1,0 +1,45 @@
+<%= form_with model: action_item, local: true do |f| %>
+  <%= render "shared/errors", object: action_item %>
+
+  <div class="form-group">
+    <%= f.label :title, "Titre" %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :description %>
+    <%= f.text_area :description %>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="form-group">
+      <%= f.label :status, "Statut" %>
+      <%= f.select :status, ActionItem.statuses.keys.map { |s| [s.humanize, s] }, {}, {} %>
+    </div>
+    <div class="form-group">
+      <%= f.label :priority, "Priorité" %>
+      <%= f.select :priority, ActionItem.priorities.keys.map { |s| [s.humanize, s] }, {}, {} %>
+    </div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="form-group">
+      <%= f.label :category_id, "Catégorie" %>
+      <%= f.collection_select :category_id, Category.order(:name), :id, :name, include_blank: "Aucune" %>
+    </div>
+    <div class="form-group">
+      <%= f.label :assigned_to_id, "Responsable" %>
+      <%= f.collection_select :assigned_to_id, User.order(:name), :id, :name, include_blank: "Non assigné" %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :due_date, "Échéance" %>
+    <%= f.date_field :due_date %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "Enregistrer", class: "btn btn--primary" %>
+    <%= link_to "Annuler", action_items_path, class: "btn btn--ghost" %>
+  </div>
+<% end %>

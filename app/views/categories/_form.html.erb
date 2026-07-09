@@ -1,0 +1,19 @@
+<%= form_with model: category, local: true do |f| %>
+  <%= render "shared/errors", object: category %>
+
+  <div class="grid grid--2">
+    <div class="form-group">
+      <%= f.label :name, "Nom" %>
+      <%= f.text_field :name, placeholder: "Ex: Chaudières, Toiture, Espaces verts..." %>
+    </div>
+    <div class="form-group">
+      <%= f.label :color, "Couleur" %>
+      <%= f.color_field :color %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit "Enregistrer", class: "btn btn--primary" %>
+    <%= link_to "Annuler", categories_path, class: "btn btn--ghost" %>
+  </div>
+<% end %>

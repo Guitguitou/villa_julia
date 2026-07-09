@@ -1,0 +1,59 @@
+<div class="page-header">
+  <div>
+    <h1>Échéances</h1>
+    <p>Contrats à renouveler, assemblées générales, garanties...</p>
+  </div>
+  <% if current_user.can_edit? %>
+    <%= link_to "+ Nouvelle échéance", new_deadline_path, class: "btn btn--primary" %>
+  <% end %>
+</div>
+
+<div class="card" style="margin-bottom:1rem;">
+  <h2>À venir</h2>
+  <% if @upcoming.any? %>
+    <div class="list">
+      <% @upcoming.each do |d| %>
+        <div class="item">
+          <div class="item__main">
+            <div class="item__title"><%= link_to d.title, deadline_path(d) %></div>
+            <div class="item__meta">
+              <span class="badge badge--<%= d.deadline_type %>"><%= d.deadline_type.humanize %></span>
+              <span><%= d.date.strftime("%d/%m/%Y") %> (dans <%= d.days_left %> j.)</span>
+              <% if d.urgent? %><span class="badge badge--urgent">urgent</span><% end %>
+              <% if d.recurring? %><span>🔁 récurrent</span><% end %>
+            </div>
+          </div>
+          <div class="item__actions">
+            <%= link_to "Voir", deadline_path(d), class: "btn btn--secondary btn--sm" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty">Aucune échéance à venir 🎉</div>
+  <% end %>
+</div>
+
+<div class="card">
+  <h2>Passées</h2>
+  <% if @past.any? %>
+    <div class="list">
+      <% @past.each do |d| %>
+        <div class="item">
+          <div class="item__main">
+            <div class="item__title"><%= link_to d.title, deadline_path(d) %></div>
+            <div class="item__meta">
+              <span class="badge badge--<%= d.deadline_type %>"><%= d.deadline_type.humanize %></span>
+              <span><%= d.date.strftime("%d/%m/%Y") %></span>
+            </div>
+          </div>
+          <div class="item__actions">
+            <%= link_to "Voir", deadline_path(d), class: "btn btn--secondary btn--sm" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty">Pas encore d'historique.</div>
+  <% end %>
+</div>

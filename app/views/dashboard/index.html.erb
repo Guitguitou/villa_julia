@@ -1,0 +1,144 @@
+<div class="page-header">
+  <div>
+    <h1>Bonjour <%= current_user.name.split.first %> 👋</h1>
+    <p>Voici où en est la copropriété Villa Julia.</p>
+  </div>
+</div>
+
+<div class="grid grid--4" style="margin-bottom: 1.5rem;">
+  <div class="stat stat--sun">
+    <div class="stat__value"><%= @stats[:actions_a_faire] %></div>
+    <div class="stat__label">Actions à faire</div>
+  </div>
+  <div class="stat stat--terracotta">
+    <div class="stat__value"><%= @stats[:actions_en_cours] %></div>
+    <div class="stat__label">Actions en cours</div>
+  </div>
+  <div class="stat stat--azure">
+    <div class="stat__value"><%= @stats[:echeances_urgentes] %></div>
+    <div class="stat__label">Échéances &lt; 15 jours</div>
+  </div>
+  <div class="stat stat--olive">
+    <div class="stat__value"><%= @stats[:questions_ouvertes] %></div>
+    <div class="stat__label">Questions ouvertes</div>
+  </div>
+</div>
+
+<div class="grid grid--2">
+  <div class="card">
+    <div class="page-header" style="margin-bottom:0.6rem;">
+      <h2>Actions en cours</h2>
+      <%= link_to "Tout voir →", action_items_path %>
+    </div>
+    <% if @open_actions.any? %>
+      <div class="list">
+        <% @open_actions.each do |action| %>
+          <div class="item">
+            <div class="item__main">
+              <div class="item__title"><%= link_to action.title, action_item_path(action) %></div>
+              <div class="item__meta">
+                <span class="badge badge--<%= action.status %>"><%= action.status.humanize %></span>
+                <% if action.due_date %><span>📅 <%= l action.due_date, format: :long rescue action.due_date %></span><% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty">Rien à faire pour l'instant, bravo ! 🎉</div>
+    <% end %>
+  </div>
+
+  <div class="card">
+    <div class="page-header" style="margin-bottom:0.6rem;">
+      <h2>Prochaines échéances</h2>
+      <%= link_to "Tout voir →", deadlines_path %>
+    </div>
+    <% if @upcoming_deadlines.any? %>
+      <div class="list">
+        <% @upcoming_deadlines.each do |d| %>
+          <div class="item">
+            <div class="item__main">
+              <div class="item__title"><%= d.title %></div>
+              <div class="item__meta">
+                <span><%= d.date.strftime("%d/%m/%Y") %></span>
+                <% if d.urgent? %><span class="badge badge--urgent">urgent</span><% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty">Aucune échéance à l'horizon.</div>
+    <% end %>
+  </div>
+
+  <div class="card">
+    <div class="page-header" style="margin-bottom:0.6rem;">
+      <h2>Questions récentes</h2>
+      <%= link_to "Tout voir →", questions_path %>
+    </div>
+    <% if @open_questions.any? %>
+      <div class="list">
+        <% @open_questions.each do |q| %>
+          <div class="item">
+            <div class="item__main">
+              <div class="item__title"><%= link_to q.title, question_path(q) %></div>
+              <div class="item__meta">
+                <span>par <%= q.asked_by.name %></span>
+                <span class="badge badge--<%= q.status %>"><%= q.status.humanize %></span>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty">Aucune question ouverte.</div>
+    <% end %>
+  </div>
+
+  <div class="card">
+    <div class="page-header" style="margin-bottom:0.6rem;">
+      <h2>Documents récents</h2>
+      <%= link_to "Tout voir →", documents_path %>
+    </div>
+    <% if @recent_documents.any? %>
+      <div class="list">
+        <% @recent_documents.each do |doc| %>
+          <div class="item">
+            <div class="item__main">
+              <div class="item__title"><%= link_to doc.title, document_path(doc) %></div>
+              <div class="item__meta">
+                <% if doc.category %><span class="badge" style="background:<%= doc.category.color %>22; color: <%= doc.category.color %>;"><%= doc.category.name %></span><% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty">Pas encore de document.</div>
+    <% end %>
+  </div>
+</div>
+
+<% if @open_votes.any? %>
+  <div class="card" style="margin-top:1rem;">
+    <div class="page-header" style="margin-bottom:0.6rem;">
+      <h2>Votes en cours</h2>
+      <%= link_to "Tout voir →", votes_path %>
+    </div>
+    <div class="list">
+      <% @open_votes.each do |vote| %>
+        <div class="item">
+          <div class="item__main">
+            <div class="item__title"><%= link_to vote.title, vote_path(vote) %></div>
+            <div class="item__meta"><span><%= pluralize(vote.total_votes, "vote") %></span></div>
+          </div>
+          <div class="item__actions">
+            <%= link_to "Voter", vote_path(vote), class: "btn btn--secondary btn--sm" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

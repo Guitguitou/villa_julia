@@ -1,0 +1,41 @@
+<div class="page-header">
+  <div>
+    <h1>Documents</h1>
+    <p>Devis, contrats, assurances, PV... tout classé par catégorie.</p>
+  </div>
+  <% if current_user.can_edit? %>
+    <%= link_to "+ Ajouter un document", new_document_path, class: "btn btn--primary" %>
+  <% end %>
+</div>
+
+<div class="tabs">
+  <%= link_to "Toutes catégories", documents_path, class: @category_filter.blank? ? "active" : "" %>
+  <% Category.order(:name).each do |cat| %>
+    <%= link_to cat.name, documents_path(category_id: cat.id), class: @category_filter.to_s == cat.id.to_s ? "active" : "" %>
+  <% end %>
+</div>
+
+<% if @documents.any? %>
+  <div class="list">
+    <% @documents.each do |doc| %>
+      <div class="item">
+        <div class="item__main">
+          <div class="item__title"><%= link_to doc.title, document_path(doc) %></div>
+          <div class="item__meta">
+            <% if doc.category %><span class="badge" style="background:<%= doc.category.color %>22; color: <%= doc.category.color %>;"><%= doc.category.name %></span><% end %>
+            <span>par <%= doc.uploaded_by.name %></span>
+            <span><%= doc.created_at.strftime("%d/%m/%Y") %></span>
+          </div>
+        </div>
+        <div class="item__actions">
+          <% if doc.file.attached? %>
+            <%= link_to "📎 Fichier", url_for(doc.file), class: "btn btn--ghost btn--sm", target: "_blank" %>
+          <% end %>
+          <%= link_to "Voir", document_path(doc), class: "btn btn--secondary btn--sm" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty">Aucun document dans cette catégorie.</div>
+<% end %>

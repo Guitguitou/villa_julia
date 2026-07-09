@@ -1,0 +1,54 @@
+# Déploiement Kamal — Villa Julia sur une instance Scaleway.
+# Les valeurs À REMPLACER sont en MAJUSCULES. Secrets dans .kamal/secrets.
+
+service: villa-julia
+
+# Image Docker. Format Docker Hub : "UTILISATEUR/villa-julia".
+# Format Scaleway Container Registry : "rg.fr-par.scw.cloud/NAMESPACE/villa-julia".
+image: REGISTRY_USER/villa-julia
+
+# IP publique de l'instance Scaleway.
+servers:
+  web:
+    - VOTRE_IP_SERVEUR
+
+# Proxy intégré (kamal-proxy) : HTTPS automatique via Let's Encrypt.
+# Nécessite un nom de domaine pointant (enregistrement A) vers l'IP ci-dessus.
+proxy:
+  ssl: true
+  host: villa-julia.VOTRE-DOMAINE.fr
+
+# Registre d'images. Pour Docker Hub, laisser "server" commenté.
+# Pour Scaleway Container Registry, décommenter et adapter "server".
+registry:
+  # server: rg.fr-par.scw.cloud
+  username: REGISTRY_USER
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+# L'instance Scaleway est x86_64 ; on construit pour amd64 (même depuis un Mac ARM).
+builder:
+  arch: amd64
+
+env:
+  clear:
+    RAILS_MAX_THREADS: 5
+    # Pour stocker les documents sur l'Object Storage Scaleway (75 Go gratuits),
+    # décommenter la ligne suivante et renseigner SCW_* dans .kamal/secrets.
+    # ACTIVE_STORAGE_SERVICE: scaleway
+  secret:
+    - SECRET_KEY_BASE
+
+# Volume nommé persistant : base SQLite + documents. Conservé entre déploiements.
+volumes:
+  - "villa_julia_storage:/rails/storage"
+
+# Raccourcis pratiques : `kamal console`, `kamal logs`, `kamal shell`...
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+  dbc: app exec --interactive --reuse "bin/rails dbconsole"
+
+ssh:
+  user: root
